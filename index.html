@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Демо: бот для записи клиентов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Manrope:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: тёплый бьюти-бренд, уверенный, живой, как сайт хорошей студии
    IDEA: витрина салона, где запись идёт прямо в руке клиентки
@@ -17,9 +17,9 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--nude);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
-h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0 0 14px}
-h1{font-size:clamp(36px,5vw,58px)}h2{font-size:clamp(30px,3.6vw,44px)}h1 i,h2 i{font-style:italic}
+.serif{font-family:var(--disp,'Playfair Display'),Georgia,serif;font-weight:500}
+h1,h2{font-family:var(--disp,'Playfair Display'),Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(36px,5vw,58px)}[data-n=tattoo] h1{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.01em;line-height:1.12}[data-n=tattoo] h1 i,[data-n=tattoo] h2 i,[data-n=tattoo] .tick,[data-n=tattoo] .stp .n{font-style:normal}[data-n=tattoo] .tick{font-size:17px;letter-spacing:.02em}[data-n=cosmo] h1,[data-n=makeup] h1{font-size:clamp(40px,5.6vw,64px);line-height:1}h2{font-size:clamp(30px,3.6vw,44px)}h1 i,h2 i{font-style:italic}
 button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -54,7 +54,7 @@ body.solo .niches{display:none}
 .th{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#fffaf7ee;border-bottom:1px solid #e5d6cd;color:#111}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--acc)}
 .th b{display:block;font-size:15px}.th small{color:#3a9b5a;font-size:12px}
-.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:#e9ded5 radial-gradient(#d9c8bd 1px,transparent 1px) 0 0/16px 16px}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:var(--chat,#e9ded5) radial-gradient(#0000001a 1px,transparent 1px) 0 0/16px 16px}
 .b{background:#fff;color:#1d1412;padding:8px 11px 6px;border-radius:16px 16px 16px 5px;max-width:86%;font-size:14.5px;line-height:1.4;animation:pop .22s ease-out;box-shadow:0 1px 1px #0000001a}
 .b.me{align-self:flex-end;background:#dff6c9;border-radius:16px 16px 5px 16px}
 .b time{display:block;text-align:right;font-size:11px;color:#8a7a72;margin-top:2px}
@@ -105,7 +105,7 @@ body.solo .niches{display:none}
 </div></section>
 
 <style>
-.tick{background:var(--acc);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:22px}
+.tick{background:var(--acc);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--disp,'Playfair Display'),serif;font-style:italic;font-size:22px}
 .tick div{display:inline-block;animation:mq 28s linear infinite}.tick span{margin:0 26px}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
@@ -130,7 +130,7 @@ body.solo .niches{display:none}
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
 .stp{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px}
-.stp .n{font-family:'Playfair Display',serif;font-style:italic;font-size:44px;color:var(--acc);line-height:1}
+.stp .n{font-family:var(--disp,'Playfair Display'),serif;font-style:italic;font-size:44px;color:var(--acc);line-height:1}
 .stp h3{margin:8px 0 6px;font-size:19px}.stp p{margin:0;color:var(--mut)}
 @media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -147,7 +147,7 @@ body.solo .niches{display:none}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px}
 .pk{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column}
 .pk.hot{background:var(--choc);color:#f6e7df;border-color:var(--choc)}
-.pk h3{font-family:'Playfair Display',serif;font-weight:500;font-size:26px;margin:0}
+.pk h3{font-family:var(--disp,'Playfair Display'),serif;font-weight:500;font-size:26px;margin:0}
 .pr{font-size:28px;font-weight:800;margin:6px 0 12px;white-space:nowrap}.pk.hot .pr{color:var(--acc2)}
 .li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dotted var(--line)}.pk.hot .li{border-color:#f6e7df33}
 .li::before{content:"✦";color:var(--acc)}
@@ -173,9 +173,13 @@ const N={
  nails:{t:'Маникюр',name:'Nail studio',a:'N',w:'Маникюр',p:'Анна',s:[['Маникюр',1500],['Маникюр + покрытие',2200],['Педикюр',2500],['Наращивание',3000]],c:['#c8203f','#e9a7a0','#7a1a2b','#f1d3c6','#2b1a17','#b5737a']},
  barber:{t:'Барбершоп',name:'Barber room',a:'B',w:'Стрижка',p:'Артём',s:[['Мужская стрижка',1500],['Стрижка + борода',2200],['Оформление бороды',900],['Детская стрижка',1100]],c:['#3b4a3f','#c9a66b','#1f2a24','#8a6a3d','#d9cbb3','#5a3e2b']},
  brows:{t:'Брови и ресницы',name:'Brow & lash',a:'L',w:'Брови',p:'Мария',s:[['Коррекция бровей',900],['Окрашивание бровей',1200],['Ламинирование ресниц',2200],['Наращивание ресниц',2800]],c:['#6b3f2a','#d8b39a','#3a2318','#b07a5a','#f0dccd','#8c5a45']},
- massage:{t:'Массаж',name:'Body balance',a:'M',w:'Массаж',p:'Ольга',s:[['Классический, 60 мин',2500],['Антицеллюлитный',2800],['Массаж спины',1600],['Лимфодренаж',3000]],c:['#4d6b63','#cfe0d6','#2b3d38','#9bb8ab','#efe4d6','#6e8f84']}
+ massage:{t:'Массаж',name:'Body balance',a:'M',w:'Массаж',p:'Ольга',s:[['Классический, 60 мин',2500],['Антицеллюлитный',2800],['Массаж спины',1600],['Лимфодренаж',3000]],c:['#4d6b63','#cfe0d6','#2b3d38','#9bb8ab','#efe4d6','#6e8f84']},
+ cosmo:{hid:1,t:'Косметолог',name:'Skin room',a:'S',w:'Уход',p:'Алина',g:'Подскажу, какой уход подойдёт, и запишу к косметологу.',s:[['Чистка лица',3500],['Пилинг',2800],['Уход + массаж лица',3200],['Консультация',1000]],c:['#3f7486'],sl:['Пт 17:30','Сб 10:00','Сб 12:30','Вс 11:00','Вт 18:00','Ср 16:30']},
+ tattoo:{hid:1,t:'Тату',name:'Black ink',a:'B',w:'Тату',p:'Даниил',g:'Опишите идею, и мастер подготовит эскиз к сеансу.',s:[['Консультация и эскиз',1500],['Мини-тату',4000],['Тату по эскизу, сеанс',9000],['Коррекция',3000]],c:['#b8392a'],sl:['Сб 12:00','Сб 16:00','Вс 13:00','Вт 15:00','Ср 18:00','Пт 12:00'],gc:[5000,10000]},
+ sugaring:{hid:1,t:'Шугаринг',name:'Sugar time',a:'S',w:'Шугаринг',p:'Карина',g:'Запишу на шугаринг и напомню, как подготовиться.',s:[['Ноги полностью',2400],['Глубокое бикини',2200],['Подмышки',700],['Ноги + бикини + подмышки',4500]],c:['#b86f12'],sl:['Пт 19:00','Сб 10:00','Сб 13:30','Вс 11:00','Вс 15:30','Пн 19:00']},
+ makeup:{hid:1,t:'Макияж',name:'Glow look',a:'V',w:'Образ',p:'Вика',g:'Утро 31 декабря почти занято, успейте выбрать время.',s:[['Вечерний макияж',3500],['Укладка',2500],['Макияж + укладка',5500],['Свадебный образ',9000]],c:['#a63c6e'],sl:['29 дек 11:00','30 дек 09:00','30 дек 14:00','31 дек 08:00','31 дек 10:30','31 дек 13:00']}
 };
-const slots=['Пт 18:00','Сб 11:00','Сб 14:00','Вс 12:00','Вс 16:00','Пн 10:00'];
+const SL=['Пт 18:00','Сб 11:00','Сб 14:00','Вс 12:00','Вс 16:00','Пн 10:00'];const sl=()=>N[cur].sl||SL;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
@@ -198,13 +202,13 @@ function start(){
  run++;const n=N[cur];chat.innerHTML='';st={};
  $('bname').textContent=n.name;$('ava').textContent=n.a;$('ava').style.background=n.c[0];$('pic').textContent=n.a;$('pic').style.background=n.c[0];
  add('Сегодня','b').setAttribute('style','align-self:center;background:#00000014;color:#5a4a43;font-size:12px;padding:3px 10px;box-shadow:none');
- bot('Здравствуйте! Я бот студии '+n.name+'. Помогу записаться за 30 секунд.',()=>bot('Выберите услугу:',()=>kb(svcBtns().concat([['Подарочный сертификат','gift'],['Фото работ','info']]),pick,'c1')));
+ bot('Здравствуйте! Я бот студии '+n.name+'. Помогу записаться за 30 секунд.',()=>(f=>n.g?bot(n.g,()=>bot('Выберите услугу:',f)):bot('Выберите услугу:',f))(()=>kb(svcBtns().concat([['Подарочный сертификат','gift'],['Фото работ','info']]),pick,'c1')));
 }
 function pick(v){
- if(v==='gift'){me('Подарочный сертификат');st.gift=true;st.svc='Подарочный сертификат';bot('Отличная идея для подарка! На какую сумму сертификат?',()=>kb([['3 000 ₽',3000],['5 000 ₽',5000],['Другая сумма',0]],g=>{st.price=g;me(g?rub(g):'Другая сумма');bot('Как вас зовут и ваш номер телефона? Мастер свяжется и пришлёт сертификат.',form)},true));return}
+ if(v==='gift'){me('Подарочный сертификат');st.gift=true;st.svc='Подарочный сертификат';bot('Отличная идея для подарка! На какую сумму сертификат?',()=>kb((N[cur].gc||[3000,5000]).map(x=>[rub(x),x]).concat([['Другая сумма',0]]),g=>{st.price=g;me(g?rub(g):'Другая сумма');bot('Как вас зовут и ваш номер телефона? Мастер свяжется и пришлёт сертификат.',form)},true));return}
  if(v==='info'){me('Фото работ');bot('Работы мастера листаются здесь, а ниже на странице есть галерея. Что выберете?',()=>kb(svcBtns(),pick,'c1'));return}
  st.svc=v[0];st.price=v[1];me(v[0]);
- bot('Отличный выбор! Свободное время на этой неделе:',()=>kb(slots.filter(s=>!taken.includes(s)).map(s=>[s,s]),time,true));
+ bot('Отличный выбор! Свободное время на этой неделе:',()=>kb(sl().filter(s=>!taken.includes(s)).map(s=>[s,s]),time,true));
 }
 function time(v){st.slot=v;me(v);bot('Как вас зовут и ваш номер телефона?',form)}
 function form(){
@@ -224,7 +228,7 @@ function done(nm,ph){
 function after(v){
  taken=taken.filter(s=>s!==st.slot);
  if(v==='cancel'){me('Отменить');bot('Запись отменена, время снова свободно. Мастер получил уведомление.',()=>kb([['Записаться снова','again']],start));$('pt').textContent='Отмена записи';return}
- me('Перенести');bot('Выберите новое время:',()=>kb(slots.filter(s=>!taken.includes(s)).map(s=>[s,s]),v2=>{st.slot=v2;taken.push(v2);me(v2);bot('Перенесено на '+v2+'. Мастер уже знает.');$('pt').textContent='Перенос · '+v2},true));
+ me('Перенести');bot('Выберите новое время:',()=>kb(sl().filter(s=>!taken.includes(s)).map(s=>[s,s]),v2=>{st.slot=v2;taken.push(v2);me(v2);bot('Перенесено на '+v2+'. Мастер уже знает.');$('pt').textContent='Перенос · '+v2},true));
 }
 function confetti(){const box=document.querySelector('.phones');const c=N[cur].c;for(let i=0;i<26;i++){const e=document.createElement('i');e.className='conf';e.style.background=c[i%c.length];e.style.setProperty('--x',(Math.random()*360-180)+'px');e.style.setProperty('--y',(Math.random()*-260+60)+'px');box.appendChild(e);setTimeout(()=>e.remove(),1300)}}
 function nail(col,hi){return '<svg viewBox="0 0 100 150" aria-hidden="true"><path d="M50 4C78 4 92 34 92 70v70H8V70C8 34 22 4 50 4z" fill="#f2d7c9"/><path d="M50 12C72 12 84 38 84 70v24H16V70C16 38 28 12 50 12z" fill="'+col+'"/><path d="M34 26c6-8 14-10 18-9-8 4-12 14-13 30-3-6-7-14-5-21z" fill="'+hi+'" opacity=".55"/></svg>'}
@@ -238,13 +242,17 @@ const TH={
  nails:{h:'Запись идёт, <i>пока вы работаете</i>',t:'Бот записи для мастера маникюра',v:{'--choc':'#241612','--acc':'#c8203f','--acc2':'#e9a7a0','--kc':'#7a1a2b','--glow':'#c8203f55'}},
  barber:{h:'Клиенты записываются, <i>пока вы стрижёте</i>',t:'Бот записи для барбершопа',v:{'--choc':'#121a16','--acc':'#a87b32','--acc2':'#d9b878','--kc':'#2f4a3c','--glow':'#a87b3255'}},
  brows:{h:'Запись идёт, <i>пока вы делаете брови</i>',t:'Бот записи для мастера бровей и ресниц',v:{'--choc':'#2a1a13','--acc':'#a8603f','--acc2':'#e2b79c','--kc':'#6b3f2a','--glow':'#a8603f55'}},
- massage:{h:'Запись идёт, <i>пока вы делаете массаж</i>',t:'Бот записи для массажиста',v:{'--choc':'#14211e','--acc':'#3f7d6b','--acc2':'#a9cfc1','--kc':'#2b4d43','--glow':'#3f7d6b55'}}
+ massage:{h:'Запись идёт, <i>пока вы делаете массаж</i>',t:'Бот записи для массажиста',v:{'--choc':'#14211e','--acc':'#3f7d6b','--acc2':'#a9cfc1','--kc':'#2b4d43','--glow':'#3f7d6b55'}},
+ cosmo:{h:'Клиентки записываются на уход, <i>пока вы работаете</i>',t:'Бот записи для косметолога',v:{'--choc':'#172226','--acc':'#3f7486','--acc2':'#b9dbe3','--kc':'#2a5361','--glow':'#6fb3c455','--disp':'Cormorant Garamond','--chat':'#dce7ea'}},
+ tattoo:{h:'Эскизы и сеансы <i>записываются сами</i>',t:'Бот записи для тату-мастера',v:{'--choc':'#15171c','--acc':'#b8392a','--acc2':'#e9dcbc','--kc':'#1f4d47','--glow':'#b8392a44','--disp':'Unbounded','--chat':'#d9d6cd'}},
+ sugaring:{h:'Запись идёт, <i>пока вы работаете с пастой</i>',t:'Бот записи для мастера шугаринга',v:{'--choc':'#2a1a08','--acc':'#b86f12','--acc2':'#f2cf86','--kc':'#7a4a0c','--glow':'#e0a23a55','--chat':'#f1e3c7'}},
+ makeup:{h:'Новогодние образы <i>разбирают заранее</i>',t:'Бот записи для визажиста',v:{'--choc':'#1f1029','--acc':'#a63c6e','--acc2':'#e8c27a','--kc':'#5a2a6c','--glow':'#e8c27a44','--disp':'Cormorant Garamond','--chat':'#eadce6'}}
 };
-function theme(){const th=TH[cur];for(const k in th.v)document.documentElement.style.setProperty(k,th.v[k]);$('h1').innerHTML=th.h;document.title=th.t}
+function theme(){const th=TH[cur];const R=document.documentElement;R.dataset.n=cur;['--disp','--chat'].forEach(k=>R.style.removeProperty(k));for(const k in th.v)document.documentElement.style.setProperty(k,k==='--disp'?"'"+th.v[k]+"'":th.v[k]);$('h1').innerHTML=th.h;document.title=th.t}
 function route(){const h=location.hash.slice(1);if(N[h]){cur=h;document.body.classList.add('solo')}else document.body.classList.remove('solo');theme();taken=[];$('push').classList.remove('on');gallery();ticker();start()}
 window.addEventListener('hashchange',route);
 const nz=$('niches');
-Object.entries(N).forEach(([k,n])=>{const b=document.createElement('button');b.className='niche';b.textContent=n.t;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>{cur=k;nz.querySelectorAll('.niche').forEach(x=>x.setAttribute('aria-pressed',x===b));theme();taken=[];$('push').classList.remove('on');gallery();ticker();start()};nz.appendChild(b)});
+Object.entries(N).filter(([k,n])=>!n.hid).forEach(([k,n])=>{const b=document.createElement('button');b.className='niche';b.textContent=n.t;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>{cur=k;nz.querySelectorAll('.niche').forEach(x=>x.setAttribute('aria-pressed',x===b));theme();taken=[];$('push').classList.remove('on');gallery();ticker();start()};nz.appendChild(b)});
 route();
 }
 </script>
