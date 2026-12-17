@@ -7,8 +7,8 @@ Telegram-бот, который показывает мастеру красот
 ## Запуск на Cloudflare Workers
 
 1. Worker → вставить `worker.js` → Deploy.
-2. Settings → Variables and Secrets: секрет `BOT_TOKEN` (демо-бот), секрет `STATS_TOKEN` (бот статистики), по желанию переменная `OWNER_ID`.
-3. Settings → Bindings → D1 database: имя `DB`, база `bot_stats`.
+2. Settings → Variables and Secrets: секрет `BOT_TOKEN` (демо-бот), секрет `STATS_TOKEN` (бот статистики), по желанию переменная `OWNER_ID` (сейчас владелец записан в таблицу meta базы).
+3. Settings → Bindings → D1 database: имя `DB`, база `botstats`.
 4. Settings → Triggers → Cron: `0 6 * * *` (сводка в 9:00 по Москве).
 5. Открыть `https://<worker>/setup`.
 6. Написать /start боту статистики.

@@ -5,8 +5,8 @@ compatibility_date = "2026-12-01"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "bot_stats"
-database_id = "ВСТАВЬТЕ_ID_ИЗ_CLOUDFLARE_D1"
+database_name = "botstats"
+database_id = "0ed51c4b-86ac-4191-adaa-2828fbc55dea"
 
 [triggers]
 crons = ["0 6 * * *"] # 9:00 по Москве — утренняя сводка во второй бот
