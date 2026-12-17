@@ -1,0 +1,2 @@
+# GitHub Pages: служебные файлы бота не публикуются на сайте.
+exclude: [bot, CLAUDE.md]

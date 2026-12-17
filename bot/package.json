@@ -1,0 +1,9 @@
+{
+  "name": "online-admin-demo-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --no-warnings test/demo.test.mjs && node --no-warnings test/stats.test.mjs",
+    "check": "node --check worker.js"
+  }
+}

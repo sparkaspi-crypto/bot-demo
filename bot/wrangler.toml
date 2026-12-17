@@ -1,0 +1,12 @@
+# Деплой из терминала: npx wrangler deploy (секреты: npx wrangler secret put BOT_TOKEN / STATS_TOKEN).
+name = "online-admin-demo-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bot_stats"
+database_id = "ВСТАВЬТЕ_ID_ИЗ_CLOUDFLARE_D1"
+
+[triggers]
+crons = ["0 6 * * *"] # 9:00 по Москве — утренняя сводка во второй бот
